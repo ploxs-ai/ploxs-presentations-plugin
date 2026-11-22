@@ -33,7 +33,7 @@ Tool results name the next step by number - trust that over your memory of this 
 1. **`get_account_status`** - Google Drive must be connected (see below). Its
    `reviewSettings` and `generatedImages` are the user's settings, and Ploxs enforces
    them: a tool refuses a step the settings have not cleared and says what to do instead.
-   `billing.decks.remaining` is how many new decks the account may still make; a new deck, or
+   `billing.decks.remaining` is how many new MCP decks the account may still make; a new deck, or
    connecting a deck that is new to the account, uses one, and edits never do. At 0, do
    not author a deck: tell the user, give them the link the result names, and offer to
    edit an existing deck instead.
@@ -117,7 +117,10 @@ lists the sources you may add (`stock` for royalty-free images, and `ai` when th
 has credits). Ploxs enforces the setting: a scene you chose to add
 (`requested_by: "auto"`) from a source the setting does not allow is left off the portal
 (the result's `leftOff` says which and why), and `generate_image` refuses it. An AI image
-the user asked for on an account without credits is refused with the billing link.
+the user asked for on an account without credits stops with a link where they can add
+credits: give it to them and ask whether to add credits or go on without AI images. Inside
+that link's 24 hours, a second ask does not stop: go on with royalty-free images unless the
+user wants to add credits first.
 
 - `auto` - add images wherever you judge they make the deck better, even when the user
   supplied none, from `sources` only, without overdoing it. With both sources, prefer a
@@ -525,9 +528,11 @@ state at that operation.
 - `presentation_image_upload_not_ready` → wait for the status to report `ready`;
   `presentation_image_upload_expired` → create a new upload link.
 - Entitlement or credit errors from **`generate_image`** or **`prepare_image_portal`** on an image the user asked
-  for: report the billing link and wait. HTML-frame creation and authored edits remain
-  credit-free. After the user recharges or usage becomes available, continue in this
-  same chat and retry the original tool call with the existing job or deck context.
+  for: give the user the link the result names and ask whether to add credits or go on
+  without AI images; if the result says AI images are still unavailable, go on with
+  royalty-free images. HTML-frame creation and authored edits remain credit-free. After the
+  user adds credits, continue in this same chat and retry the original tool call with the
+  existing job or deck context.
 - Any error on an automatic image (`requested_by: "auto"`), including
   `INSUFFICIENT_CREDITS` and `auto_images_off`: build that slide without the image and
   keep going.
