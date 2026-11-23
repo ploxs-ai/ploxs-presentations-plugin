@@ -34,9 +34,12 @@ Tool results name the next step by number - trust that over your memory of this 
    `reviewSettings` and `generatedImages` are the user's settings, and Ploxs enforces
    them: a tool refuses a step the settings have not cleared and says what to do instead.
    `billing.decks.remaining` is how many new MCP decks the account may still make; a new deck, or
-   connecting a deck that is new to the account, uses one, and edits never do. At 0, do
-   not author a deck: tell the user, give them the link the result names, and offer to
-   edit an existing deck instead.
+   connecting a deck that is new to the account, uses one. At 0, do not author a deck: tell
+   the user, give them the link the result names, and offer to edit an existing deck instead
+   while edits are left. `billing.edits.remaining` is how many edits through your MCP
+   connection are left (null: unlimited); each `edit_slide`, `update_presentation` or
+   `add_slides` call uses one. At 0, do not author an edit: tell the user and give them the
+   link the result names.
 2. Images - note every image the user supplied for the deck (attachments, images made
    earlier in the chat) and, under `generatedImages.policy` `auto`, the images you plan
    yourself even when the user supplied none. They all go in **one** image portal at
